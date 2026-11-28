@@ -1,0 +1,45 @@
+# MandiPulse configuration.
+# Secrets (the API key) live in .env, never in this file.
+
+api:
+  base_url: https://api.data.gov.in/resource
+  # "Current Daily Price of Various Commodities from Various Markets (Mandi)".
+  # If data.gov.in changes the resource, copy the new ID from the dataset's API tab
+  # and set DATA_GOV_RESOURCE_ID in .env (that overrides this value).
+  resource_id: 9ef84268-d588-465a-a308-a864a43d0070
+  page_size: 1000
+  # Filter field names differ between data.gov.in resources
+  # (e.g. "commodity" here, "Commodity" in the variety-wise resource).
+  filter_fields:
+    commodity: commodity
+    state: state
+  pause_seconds: 0.5
+
+crops:
+  - Onion
+  - Tomato
+  - Potato
+
+states:
+  - Maharashtra
+  - Uttar Pradesh
+  - Karnataka
+  - Madhya Pradesh
+
+quality:
+  max_invalid_share: 0.10        # fail the run if more than 10% of raw rows are rejected
+  max_price_per_quintal: 100000  # anything above this is treated as a data-entry error
+  max_staleness_days: 3          # warn if the newest price is older than this
+
+alerts:
+  window_days: 28    # look-back window for the baseline
+  min_history: 10    # need at least this many past prices before alerting
+  z_threshold: 3.5   # robust z-score cut-off
+  min_pct_move: 0.20 # and the move must be at least 20% vs the baseline median
+
+business:
+  # ASSUMPTION - replace with a real quote from a local transporter or FPO.
+  transport_cost_per_quintal_per_km: 1.0
+  # Mandi fee + commission agent cut, as a share of sale value. Varies by state.
+  market_charges_pct: 0.0
+  default_lot_quintals: 40
