@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# data and outputs (rebuilt by the pipeline)
+data/
+reports/
+*.duckdb
+*.duckdb.wal
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store

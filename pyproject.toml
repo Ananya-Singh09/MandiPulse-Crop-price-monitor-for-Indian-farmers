@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mandipulse"
+version = "0.1.0"
+description = "Daily crop price monitor for Indian mandis (Agmarknet data)"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.scripts]
+mandipulse = "mandipulse.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
