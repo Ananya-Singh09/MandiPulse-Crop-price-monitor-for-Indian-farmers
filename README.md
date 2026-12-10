@@ -5,6 +5,10 @@ and FPOs often sell at the wrong time or in the wrong market because they can't 
 elsewhere. The government publishes daily prices from thousands of mandis (Agmarknet, via
 data.gov.in), but almost nobody turns that data into a decision.
 
+**Live demo:** https://mandipulse.onrender.com
+(free hosting: the first load after a quiet period takes ~30-60 seconds. The demo runs on
+clearly-labelled sample data until a data.gov.in API key is added.)
+
 MandiPulse pulls those prices every day, cleans them, flags sudden spikes and crashes, and
 answers one question: **"Where should I sell this week, and is it worth the trip?"**
 
@@ -88,6 +92,16 @@ For backfill, download historical CSVs from data.gov.in or agmarknet.gov.in and 
   deviation and hide the next one. An alert also needs a ≥20% move so it matters to a farmer.
 - **Quality gate.** The build stops if more than 10% of rows are invalid, keys are duplicated,
   or there is no data — the dashboard never shows half-broken numbers.
+
+## Deploy (Docker / Render)
+
+```bash
+docker build -t mandipulse . && docker run -p 8501:10000 mandipulse     # http://localhost:8501
+```
+On start the container builds the warehouse and serves the dashboard (`scripts/start.sh`):
+with `DATA_GOV_API_KEY` set it pulls today's real prices; without it, it generates sample
+data and the dashboard says so. On Render: New → Web Service → this repo → Docker, and add
+`DATA_GOV_API_KEY` under Environment.
 
 ## Databricks
 
