@@ -5,7 +5,7 @@ and FPOs often sell at the wrong time or in the wrong market because they can't 
 elsewhere. The government publishes daily prices from thousands of mandis (Agmarknet, via
 data.gov.in), but almost nobody turns that data into a decision.
 
-**Live demo:** https://mandipulse.onrender.com
+**Live demo:** https://mandipulse-g9q1.onrender.com
 (free hosting: the first load after a quiet period takes ~30-60 seconds. The demo runs on
 clearly-labelled sample data until a data.gov.in API key is added.)
 
